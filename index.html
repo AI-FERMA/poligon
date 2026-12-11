@@ -61,11 +61,7 @@ nav a:hover{color:var(--text);background:var(--panel2)}
 
 /* hero */
 .hero{padding:92px 0 56px;text-align:center}
-.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);
-  border:1px solid var(--line);border-radius:99px;padding:7px 16px;background:var(--panel)}
-.badge i{width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px #3ddc84;animation:pulse 2s infinite}
-@keyframes pulse{50%{opacity:.4}}
-h1{font-size:clamp(34px,6vw,62px);letter-spacing:-.035em;line-height:1.06;margin:26px 0 18px;font-weight:800}
+h1{font-size:clamp(34px,6vw,62px);letter-spacing:-.035em;line-height:1.06;margin:22px 0 18px;font-weight:800}
 h1 .grad{background:linear-gradient(92deg,var(--blue),var(--violet) 25%,var(--pink) 50%,var(--amber) 72%,var(--violet) 88%,var(--blue));
   background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
   animation:gradride 7s linear infinite}
@@ -75,6 +71,128 @@ h1 .grad{background:linear-gradient(92deg,var(--blue),var(--violet) 25%,var(--pi
 .stat b{display:block;font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.03em;
   background:linear-gradient(180deg,#fff,rgba(255,255,255,.55));-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat span{font-size:13px;color:var(--faint)}
+
+/* сцена «путь одного захода» */
+.pathscene{max-width:640px;margin:0 auto -6px;
+  animation:rise .7s cubic-bezier(.2,.7,.2,1) .1s both}
+.ps-wrap{position:relative;height:96px;margin:0 44px}
+.ps-track{position:absolute;left:0;right:0;top:25px;height:2px;border-radius:2px;
+  background:var(--line)}
+.ps-fill{position:absolute;left:0;top:25px;height:2px;width:0;border-radius:2px;
+  background:linear-gradient(90deg,var(--blue),var(--violet) 40%,var(--pink) 70%,var(--amber));
+  background-size:200% 100%;
+  animation:psfill 15s linear infinite}
+@keyframes psfill{
+  0%{width:0;opacity:1}
+  4%{width:0;opacity:1}
+  12%{width:20%}
+  15%{width:20%}
+  23%{width:40%}
+  26%{width:40%}
+  34%{width:60%}
+  37%{width:60%}
+  42%{width:80%}
+  44%{width:80%}
+  49%{width:100%}
+  70%{width:100%;opacity:1}
+  76%{width:100%;opacity:0}
+  84%,100%{width:0;opacity:1}}
+
+.ps-node{position:absolute;left:var(--nx);top:19px;transform:translateX(-50%);z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:9px;width:78px}
+.ps-mark{position:relative;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;
+  border:1.5px solid var(--line2);background:var(--bg);
+  font-size:11.5px;font-weight:800;letter-spacing:.02em;color:var(--faint)}
+.ps-mark em,.ps-mark b{grid-area:1/1;font-style:normal;transition:opacity .3s}
+.ps-mark b{color:var(--blue);opacity:0}
+.ps-node.hole .ps-mark::after{content:'';position:absolute;inset:-4px;border-radius:12px;
+  border:1px solid var(--blue);opacity:0;animation:psring 1.5s ease-out infinite}
+@keyframes psring{0%{transform:scale(.9);opacity:0}30%{opacity:.5}100%{transform:scale(1.35);opacity:0}}
+.ps-lbl{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);
+  white-space:nowrap}
+.ps-node.hole[data-n="1"] .ps-mark{animation:psclose1 15s infinite}
+.ps-node.hole[data-n="1"] .ps-mark em{animation:psfade1 15s infinite}
+.ps-node.hole[data-n="1"] .ps-mark::after{animation:psring1 15s ease-out infinite}
+.ps-node.hole[data-n="1"] .ps-mark b{animation:psin1 15s infinite}
+@keyframes psclose1{0%,10%{border-color:var(--line2);background:var(--bg);color:var(--faint)}
+  16%,100%{border-color:var(--blue);background:#141e34;color:var(--blue)}}
+@keyframes psfade1{0%,10%{opacity:1}16%,100%{opacity:0}}
+@keyframes psring1{0%{transform:scale(.9);opacity:0}2%{transform:scale(.9);opacity:0}
+  4%{opacity:.5}12%{transform:scale(1.35);opacity:0}100%{transform:scale(1.35);opacity:0}}
+@keyframes psin1{0%,10%{opacity:0}16%,100%{opacity:1}}
+.ps-node.hole[data-n="2"] .ps-mark{animation:psclose2 15s infinite}
+.ps-node.hole[data-n="2"] .ps-mark em{animation:psfade2 15s infinite}
+.ps-node.hole[data-n="2"] .ps-mark::after{animation:psring2 15s ease-out infinite}
+.ps-node.hole[data-n="2"] .ps-mark b{animation:psin2 15s infinite}
+@keyframes psclose2{0%,22%{border-color:var(--line2);background:var(--bg);color:var(--faint)}
+  28%,100%{border-color:var(--blue);background:#141e34;color:var(--blue)}}
+@keyframes psfade2{0%,22%{opacity:1}28%,100%{opacity:0}}
+@keyframes psring2{0%{transform:scale(.9);opacity:0}2%{transform:scale(.9);opacity:0}
+  4%{opacity:.5}12%{transform:scale(1.35);opacity:0}100%{transform:scale(1.35);opacity:0}}
+@keyframes psin2{0%,22%{opacity:0}28%,100%{opacity:1}}
+
+.ps-node.boss .ps-mark{animation:psboss 15s infinite}
+.ps-node.boss .ps-mark em{animation:psfboss 15s infinite;color:var(--violet)}
+.ps-node.boss .ps-mark b{animation:psin3 15s infinite}
+@keyframes psboss{0%,30%{border-color:var(--line2);background:var(--bg)}
+  36%,100%{border-color:var(--violet);background:#1a1a31}}
+@keyframes psfboss{0%,36%{opacity:.55}42%,100%{opacity:0}}
+@keyframes psin3{0%,36%{opacity:0}42%,100%{opacity:1}}
+
+.ps-node.fin .ps-mark{animation:psfin 15s infinite}
+.ps-node.fin .ps-mark em{animation:none;color:var(--pink)}
+@keyframes psfin{0%,49%{border-color:var(--line2);background:var(--bg)}
+  53%,100%{border-color:var(--amber);background:#2b2113}}
+.ps-prof{animation:psprof 15s infinite}
+@keyframes psprof{0%,51%{color:var(--faint)}55%,100%{color:var(--amber)}}
+
+.ps-gate{position:absolute;left:var(--gx);top:14px;transform:translateX(-50%);z-index:2;width:34px;height:36px}
+.ps-gate span{position:absolute;top:0;width:3px;height:36px;border-radius:2px;
+  background:linear-gradient(180deg,var(--violet),var(--pink));opacity:.75;
+  animation:psgate 15s cubic-bezier(.4,0,.4,1) infinite}
+.ps-gate .pg-l{left:14px;transform-origin:right center}
+.ps-gate .pg-r{right:14px;transform-origin:left center}
+@keyframes psgate{
+  0%,37%{transform:scaleX(1)}
+  42%,100%{transform:scaleX(.15)}}
+.ps-runner{position:absolute;top:25px;left:0;width:20px;height:20px;margin:-10px 0 0 -10px;
+  border-radius:50%;background:rgba(91,140,255,.68);box-shadow:0 0 16px rgba(91,140,255,.75);
+  z-index:3;animation:psrun 15s linear infinite}
+@keyframes psrun{
+  0%{left:0;top:25px;transform:scale(.85);opacity:0}
+  4%{left:0;top:25px;transform:scale(1);opacity:1}
+  6%{left:5%;top:-11.75px;transform:scale(1.03)}
+  8%{left:10%;top:-24px;transform:scale(1.06)}
+  10%{left:15%;top:-11.75px;transform:scale(1.03)}
+  12%{left:20%;top:25px;transform:scale(.92)}
+  15%{left:20%;top:25px;transform:scale(1)}
+  17%{left:25%;top:-11.75px;transform:scale(1.03)}
+  19%{left:30%;top:-24px;transform:scale(1.06)}
+  21%{left:35%;top:-11.75px;transform:scale(1.03)}
+  23%{left:40%;top:25px;transform:scale(.92)}
+  26%{left:40%;top:25px;transform:scale(1)}
+  28%{left:45%;top:-11.75px;transform:scale(1.03)}
+  30%{left:50%;top:-24px;transform:scale(1.06)}
+  32%{left:55%;top:-11.75px;transform:scale(1.03)}
+  34%{left:60%;top:25px;transform:scale(.92)}
+  37%{left:60%;top:25px;transform:scale(1)}
+  38.25%{left:65%;top:-11.75px;transform:scale(1.03)}
+  39.5%{left:70%;top:-24px;transform:scale(1.06)}
+  40.75%{left:75%;top:-11.75px;transform:scale(1.03)}
+  42%{left:80%;top:25px;transform:scale(.92)}
+  44%{left:80%;top:25px;transform:scale(1)}
+  45.25%{left:85%;top:-11.75px;transform:scale(1.03)}
+  46.5%{left:90%;top:-24px;transform:scale(1.06)}
+  47.75%{left:95%;top:-11.75px;transform:scale(1.03)}
+  49%{left:100%;top:25px;transform:scale(.92)}
+  50.5%{left:100%;top:25px;transform:scale(1.12)}
+  53%{left:100%;top:25px;transform:scale(.96)}
+  55.5%{left:100%;top:25px;transform:scale(1)}
+  70%{left:100%;top:25px;transform:scale(1);opacity:1}
+  76%{left:100%;top:25px;transform:scale(1);opacity:0}
+  84%,100%{left:0;top:25px;transform:scale(.85);opacity:0}}
+
+.ps-note{margin-top:2px;font-size:11.5px;letter-spacing:.06em;color:var(--faint)}
 
 /* секции */
 section{padding:52px 0}
@@ -191,8 +309,22 @@ footer b{color:var(--muted)}
   nav a:not(.cta){display:none}
   .wrap{padding:0 16px}
   .card{padding:22px}
+  .ps-wrap{height:84px;margin:0 32px}
+  .ps-node{width:56px;gap:7px}
+  .ps-mark{width:22px;height:22px;font-size:10px;border-radius:8px}
+  .ps-lbl{font-size:9.5px;letter-spacing:.05em}
+  .ps-gate{height:32px}
+  .ps-gate span{height:32px;width:2.5px}
+  .ps-note{font-size:10.5px}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.tstep{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.tstep{opacity:1}
+  .ps-fill{width:100%}.ps-runner{opacity:0}.ps-node.hole .ps-mark::after{opacity:0}
+  .ps-node.hole .ps-mark{border-color:var(--blue);background:#141e34;color:var(--blue)}
+  .ps-node.hole .ps-mark b{opacity:1}.ps-node.hole .ps-mark em{opacity:0}
+  .ps-node.boss .ps-mark{border-color:var(--violet);background:#1a1a31}
+  .ps-node.boss .ps-mark em{opacity:0}.ps-node.boss .ps-mark b{opacity:1}
+  .ps-node.fin .ps-mark{border-color:var(--amber);background:#2b2113}
+  .ps-gate span{transform:scaleX(.15)}.ps-prof{color:var(--amber)}}
 </style></head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
@@ -204,14 +336,49 @@ footer b{color:var(--muted)}
 </div></header>
 
 <div class="hero wrap">
-  <span class="badge"><i></i>6 тренажёров · работают офлайн · прогресс в браузере</span>
+  <div class="pathscene" aria-hidden="true">
+    <div class="ps-wrap">
+      <i class="ps-track"></i>
+      <i class="ps-fill"></i>
+
+      <div class="ps-gate" style="--gx:80%"><span class="pg-l"></span><span class="pg-r"></span></div>
+
+      <div class="ps-node" style="--nx:0%">
+        <span class="ps-mark"><em>L0</em><b>✓</b></span>
+        <span class="ps-lbl">Старт</span>
+      </div>
+
+      <div class="ps-node hole" data-n="1" style="--nx:20%">
+        <span class="ps-mark"><em>!</em><b>✓</b></span>
+        <span class="ps-lbl">L1</span>
+      </div>
+
+      <div class="ps-node hole" data-n="2" style="--nx:40%">
+        <span class="ps-mark"><em>!</em><b>✓</b></span>
+        <span class="ps-lbl">L2</span>
+      </div>
+
+      <div class="ps-node boss" style="--nx:60%">
+        <span class="ps-mark"><em>⚔</em><b>✓</b></span>
+        <span class="ps-lbl">Босс</span>
+      </div>
+
+      <div class="ps-node fin" style="--nx:100%">
+        <span class="ps-mark"><em>◆</em><b>✓</b></span>
+        <span class="ps-lbl ps-prof">Профессия</span>
+      </div>
+
+      <div class="ps-runner"></div>
+    </div>
+    <div class="ps-note">путь одного захода · от диагностики до профессии</div>
+  </div>
   <h1>Играй уровни —<br>выходи <span class="grad">профессией</span></h1>
   <p class="sub">Интерактивные тренажёры, которые ведут от первого шага до руководителя направления: теория, сценарные боссы, зачёты и производственные артефакты в портфолио.</p>
   <div class="stats">
-    <div class="stat"><b>6</b><span>тренажёров</span></div>
-    <div class="stat"><b>33</b><span>уровня</span></div>
-    <div class="stat"><b>1421</b><span>задание</span></div>
-    <div class="stat"><b>348</b><span>терминов</span></div>
+    <div class="stat"><b>9</b><span>тренажёров</span></div>
+    <div class="stat"><b>58</b><span>уровней</span></div>
+    <div class="stat"><b>2121</b><span>задание</span></div>
+    <div class="stat"><b>542</b><span>терминов</span></div>
   </div>
 </div>
 
@@ -220,6 +387,16 @@ footer b{color:var(--muted)}
 
     <div class="gh" style="--ac:var(--violet)"><b>ИИ · данные · продукт</b><span>работа с моделями, метриками и экспериментами</span></div>
     <div class="grid">
+    <div class="card" style="--ac:#38bdf8">
+      <div class="ic">🧱</div>
+      <div class="kick">AI-инженерия · фундамент</div>
+      <h3>AI-инженер: фундамент</h3>
+      <p class="tag">от нуля до junior AI-инженера</p>
+      <p class="desc">Роль AI-инженера и семь слоёв промышленной AI-системы, потом инженерный фундамент: типы и коллекции, итераторы и генераторы, ООП и Pydantic, asyncio, потоки и GIL, pytest и mock.</p>
+      <div class="chips"><span>пробник: 8 диагностик + 30 заданий</span><span>полная версия: 180 заданий · 68 терминов · 6 боссов</span></div>
+      <div class="foot"><span class="sal"><b>Часть I</b> из двух</span><a class="go" href="ai-foundation-i-v1.0.html">Открыть →</a></div>
+    </div>
+
     <div class="card" style="--ac:var(--blue)">
       <div class="ic">🛡️</div>
       <div class="kick">Безопасность LLM-систем</div>
@@ -227,7 +404,7 @@ footer b{color:var(--muted)}
       <p class="tag">от новичка до директора по безопасности ИИ</p>
       <p class="desc">Инъекции и джейлбрейки, защита RAG и агентов, guardrails и метрики ASR/FPR, инциденты и риск на уровне компании.</p>
       <div class="chips"><span>пробник: 12 диагностик + 39 заданий</span><span>полная версия: 347 заданий · 70 терминов · 11 боссов</span></div>
-      <div class="foot"><span class="flinks"><a class="cardlink" href="llmguard/sobesedovanie/">Собес</a><a class="cardlink" href="llmguard/slovar/">Словарь</a></span><a class="go" href="llmguard-v1.0.html">Открыть →</a></div>
+      <div class="foot"><span><a class="cardlink" href="llmguard/sobesedovanie/">Собес</a><a class="cardlink" href="llmguard/slovar/">Словарь</a></span><a class="go" href="llmguard-v1.0.html">Открыть →</a></div>
     </div>
 
     <div class="card" style="--ac:var(--violet)">
@@ -237,7 +414,7 @@ footer b{color:var(--muted)}
       <p class="tag">TPO ИИ-агентов в банке за 10 часов</p>
       <p class="desc">LLM под капотом, архитектура ИИ-агента, evals и галлюцинации, надёжность и поставка. Путь к Technical Product Owner и harness-инженеру.</p>
       <div class="chips"><span>пробник: 14 диагностик + 12 заданий</span><span>полная версия: 183 задания · 61 термин · 8 уровней</span></div>
-      <div class="foot"><span class="flinks"><a class="cardlink" href="agent-po/sobesedovanie/">Собес</a><a class="cardlink" href="agent-po/slovar/">Словарь</a></span><a class="go" href="agent-po-v1_2_0.html">Открыть →</a></div>
+      <div class="foot"><span><a class="cardlink" href="agent-po/sobesedovanie/">Собес</a><a class="cardlink" href="agent-po/slovar/">Словарь</a></span><a class="go" href="agent-po-v1_2_0.html">Открыть →</a></div>
     </div>
 
     <div class="card" style="--ac:#2dd4bf">
@@ -247,9 +424,8 @@ footer b{color:var(--muted)}
       <p class="tag">от наблюдателя данных до руководителя экспериментов</p>
       <p class="desc">Честные тесты вместо лотерейных отчётов: доли и шум, SRM и подглядывание, CUPED и квазиэксперименты, OEC и дерево метрик, holdout и культура порогов.</p>
       <div class="chips"><span>пробник: 12 диагностик + 20 заданий</span><span>полная версия: 227 заданий · 54 термина · 12 боссов</span></div>
-      <div class="foot"><span class="flinks"><a class="cardlink" href="abprod/sobesedovanie/">Собес</a><a class="cardlink" href="abprod/slovar/">Словарь</a></span><a class="go" href="abprod-v1.0.html">Открыть →</a></div>
+      <div class="foot"><span><a class="cardlink" href="abprod/sobesedovanie/">Собес</a><a class="cardlink" href="abprod/slovar/">Словарь</a></span><a class="go" href="abprod-v1.0.html">Открыть →</a></div>
     </div>
-
     <div class="card" style="--ac:var(--violet)">
       <div class="ic">🛡️</div>
       <div class="kick">Классический AppSec · безопасная разработка</div>
@@ -257,8 +433,29 @@ footer b{color:var(--muted)}
       <p class="tag">от разработчика до директора по безопасности продукта</p>
       <p class="desc">XSS, инъекции и CSRF, пароли и сессии, авторизация и IDOR, threat modeling, сканеры и CI/CD, конфигурация и цепочка поставок, инциденты и метрики.</p>
       <div class="chips"><span>пробник: 12 диагностик + 17 заданий</span><span>полная версия: 161 задание · 45 терминов · 6 боссов</span></div>
-      <div class="foot"><span class="flinks"><a class="cardlink" href="appsec/sobesedovanie/">Собес</a><a class="cardlink" href="appsec/slovar/">Словарь</a></span><a class="go" href="appsec-v1.0.html">Открыть →</a></div>
+      <div class="foot"><span><a class="cardlink" href="appsec/sobesedovanie/">Собес</a><a class="cardlink" href="appsec/slovar/">Словарь</a></span><a class="go" href="appsec-v1.0.html">Открыть →</a></div>
     </div>
+
+    <div class="card" style="--ac:var(--pink)">
+      <div class="ic">🧠</div>
+      <div class="kick">Нейросети · тест и тренажёр для всех</div>
+      <h3>Насколько ты знаешь нейросети?</h3>
+      <p class="tag">от любопытного до хранителя</p>
+      <p class="desc">Как модель работает на самом деле: токены и предсказание, окно контекста, сэмплинг и температура. Живые ситуации с тремя шкалами — понимание, навык, калибровка — и судейская работа: верить ли ответу модели и где мина.</p>
+      <div class="chips"><span>пробник: 12 диагностик + 20 заданий</span><span>полная версия: 180 заданий · 45 терминов · 6 боссов</span></div>
+      <div class="foot"><a class="go" href="ailit-v1.0.html">Открыть →</a></div>
+    </div>
+
+    <div class="card" style="--ac:var(--amber)">
+      <div class="ic">📊</div>
+      <div class="kick">A/B-тесты · эксперименты в продукте</div>
+      <h3>Экспериментатор</h3>
+      <p class="tag">от школьника до CPO экспериментов</p>
+      <p class="desc">Гипотеза, метрики, рандомизация и срок, A/A и SRM, CUPED и квазиэксперименты, последовательные тесты, Байес и бандиты. Финал — иерархия метрик, экономика экспериментов и порог, сколько компания должна экспериментировать.</p>
+      <div class="chips"><span>пробник: 12 диагностик + 24 задания</span><span>полная версия: 340 заданий · 81 терминов · 11 боссов</span></div>
+      <div class="foot"><a class="go" href="experimentator-v2.9.html">Открыть →</a></div>
+    </div>
+
     </div>
 
     <div class="gh" style="--ac:var(--amber)"><b>Производство и дизайн</b><span>материальный мир и визуальные среды</span></div>
@@ -270,7 +467,7 @@ footer b{color:var(--muted)}
       <p class="tag">выставочные проекты · интенсив 10 часов</p>
       <p class="desc">Стенд как продукт: план, объём и конструктив, сообщение и свет, материалы и смета. Финал — портфолио и собеседование на арт-директора.</p>
       <div class="chips"><span>пробник: 12 диагностик + 12 заданий</span><span>полная версия: 143 задания · 46 терминов · 6 боссов</span></div>
-      <div class="foot"><span class="flinks"><a class="cardlink" href="artdir/sobesedovanie/">Собес</a><a class="cardlink" href="artdir/slovar/">Словарь</a></span><a class="go" href="artdir-v1_0_1.html">Открыть →</a></div>
+      <div class="foot"><span class="sal"><b>портфолио</b> + собеседование</span><span><a class="cardlink" href="artdir/sobesedovanie/">Собес</a><a class="cardlink" href="artdir/slovar/">Словарь</a></span><a class="go" href="artdir-v1_0_1.html">Открыть →</a></div>
     </div>
 
     <div class="card" style="--ac:var(--amber)">
@@ -280,13 +477,13 @@ footer b{color:var(--muted)}
       <p class="tag">от ученика до главного сварщика</p>
       <p class="desc">Технологии сварки, дефекты и неразрушающий контроль, аттестация НАКС, система качества и руководство службой НК.</p>
       <div class="chips"><span>пробник: 12 диагностик + 41 задание</span><span>полная версия: 360 заданий · 72 термина · 11 боссов</span></div>
-      <div class="foot"><span class="flinks"><a class="cardlink" href="weld-ndt/sobesedovanie/">Собес</a><a class="cardlink" href="weld-ndt/slovar/">Словарь</a></span><a class="go" href="weld-ndt-v1.0.html">Открыть →</a></div>
+      <div class="foot"><span><a class="cardlink" href="weld-ndt/sobesedovanie/">Собес</a><a class="cardlink" href="weld-ndt/slovar/">Словарь</a></span><a class="go" href="weld-ndt-v1.0.html">Открыть →</a></div>
     </div>
     </div>
 </section>
 
 <section id="how" class="wrap">
-  <div class="sh"><h2>Как устроены тренажёры</h2><span>один движок · пять профессий</span></div>
+  <div class="sh"><h2>Как устроены тренажёры</h2><span>один движок · девять тренажёров</span></div>
   <div class="feats">
     <div class="feat"><div class="ic2">🪜</div><h4>Лестница уровней</h4><p>От L0 до руководителя направления. Зачёт уровня (85%) открывает следующий — двигаешься как в игре, но с реальной программой.</p></div>
     <div class="feat"><div class="ic2">⚔️</div><h4>Боссы-сценарии</h4><p>Живые ситуации со шкалами доверия, качества и скорости. Каждый ход — решение с последствиями, как в проде.</p></div>
@@ -303,7 +500,7 @@ footer b{color:var(--muted)}
       <div class="dot">01</div>
       <span class="lbl">Прохождение 1</span>
       <h4>Карта темы</h4>
-      <p>Диагностика на входе честно показывает, что ты уже знаешь, а где дыры. Дальше идёшь не «с первого слайда», а по своим пробелам.</p>
+      <p>Диагностика на входе честно показывает, что ты уже знаешь, где дыры. Дальше идёшь не «с первого слайда», а по своим пробелам.</p>
     </div>
     <div class="tstep" style="--ac:var(--violet)">
       <div class="dot">02</div>
