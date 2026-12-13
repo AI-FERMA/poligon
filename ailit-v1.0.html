@@ -1199,7 +1199,7 @@ function sesSnapshot(){if(!SES||SES.noSave)return;var u=UNIT_BY_ID[SES.unit.id];
 function sesRestore(r){var u=UNIT_BY_ID[r.id];if(!u)return false;var canon=unitSteps(u);var st=r.state;var steps=[];for(var i=0;i<st.steps.length;i++){var d=st.steps[i];if(d.ref!=null&&canon[d.ref])steps.push(canon[d.ref]);else if(d.id&&ALL_ITEMS[d.id])steps.push({t:'item',item:ALL_ITEMS[d.id],redo:true});}
   if(!steps.length)return false;SES={unit:{id:u.id,title:u.title,steps:steps},t0:Date.now()-((st.tItems||0)*1000),tItems:st.tItems||0,idx:Math.min(st.idx,steps.length),combo:st.combo||0,maxCombo:st.maxCombo||0,xp:st.xp||0,hits:st.hits||0,nItems:st.nItems||0,wrong:(st.wrongIds||[]).map(function(id){return ALL_ITEMS[id];}).filter(function(x){return !!x;}),res:st.res||[],daily:false,exam:false,cert:null,diag:false,noSave:false,redoIds:st.redoIds||{},lastItem:null,lastFull:null,lastPre:false,back:st.back||{name:'home'}};go('play');return true;}
 function startUnitMaybe(unit,opts){var r=resumeGet('unit',unit.id);if(r&&r.state&&r.state.idx>0){askResume(r,function(){if(!sesRestore(r)){resumeClear('unit',unit.id);startUnit(unit,opts);}},function(){resumeClear('unit',unit.id);startUnit(unit,opts);});return;}startUnit(unit,opts);}
-function startUnit(unit,opts){opts=opts||{};
+function startUnit(unit,opts){opts=opts||{};if(window.PGT){try{PGT.start({unitId:unit.id,unitTitle:unit.title,diag:!!opts.diag,exam:!!opts.exam,cert:opts.cert||null,daily:!!opts.daily});}catch(e){}}
   SES={unit:{id:unit.id,title:unit.title,steps:unit.steps.slice()},t0:Date.now(),tItems:0,idx:0,combo:0,maxCombo:0,xp:0,hits:0,nItems:0,wrong:[],res:[],
        daily:!!opts.daily,exam:!!opts.exam,cert:opts.cert||null,diag:!!opts.diag,noSave:!!opts.noSave||!!opts.daily||!!opts.exam||!!opts.cert||!!opts.diag,
        redoIds:{},lastItem:null,lastFull:null,lastPre:false,back:opts.back||{name:'home'}};
@@ -1395,7 +1395,7 @@ function rNumeric(item,box){box.innerHTML=mechHead('Точный расчёт',i
     box.insertAdjacentHTML('beforeend',fbBox(ratio>=1?true:(ratio>0?'mid':false),ratio>=1?'Точно: '+ans+' · +'+s.xp+' XP':(ratio>0?'Близко. Верный ответ: '+ans+(s.xp?' · +'+s.xp+' XP':''):'Верный ответ: '+ans),'')+'<div class="sol"><b>Решение.</b> '+esc(item.solution||'')+'</div>');contBtn(box,ratio);};
   inp.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.keyCode===13)ok.click();});}
 
-function finishView(){var s=SES;var acc=s.nItems?s.hits/s.nItems:1;var pct=Math.round(acc*100);
+function finishView(){var s=SES;var acc=s.nItems?s.hits/s.nItems:1;var pct=Math.round(acc*100);if(window.PGT){try{PGT.finish({unitId:s.unit.id,unitTitle:s.unit.title,hits:s.hits,nItems:s.nItems,pct:pct/100,diag:!!s.diag,exam:!!s.exam,cert:s.cert||null,daily:!!s.daily});}catch(e){}}
   var h='<div class="card reveal" style="text-align:center"><div class="rank">'+pct+'%</div><h3>'+esc(s.unit.title)+'</h3><div class="muted small" style="margin:6px 0 14px">XP за юнит: <b>'+s.xp+'</b> · макс. серия ×'+s.maxCombo+' · ошибок: '+s.wrong.length+'</div><div class="small faint" style="margin:-8px 0 12px">⏱ '+fmtDur(Date.now()-(s.t0||Date.now()))+(s.nItems?' · ≈ '+fmtDur((s.tItems||0)/Math.max(1,s.nItems)*1000)+' на вопрос':'')+'</div>';
   if(s.cert){var certs=S.get('certs',{});certs[s.cert]=Math.max(certs[s.cert]||0,acc);S.set('certs',certs);checkBadges();h+='<div class="fbk '+(acc>=0.85?'ok':'mid')+'"><b>'+(acc>=0.85?'Зачёт уровня сдан':'Зачёт не сдан — порог 85%')+'</b>'+(acc>=0.85?'Следующий уровень открыт.':'Повтори слабые юниты и сдай ещё раз.')+'</div>';}
   else if(s.exam){var ex=S.get('exam',{});var rk=acc>=0.9?'A':(acc>=0.75?'B':(acc>=0.6?'C':'D'));ex.best=Math.max(ex.best||0,acc);ex.last=acc;ex.ts=Date.now();S.set('exam',ex);if(rk==='A')award('examA');h+='<div class="fbk '+(rk==='A'?'ok':'mid')+'"><b>Экзамен: ранг '+rk+'</b>'+(rk==='A'?'Виртуозно.':'A — от 90%. Слабые уровни видны на странице экзамена.')+'</div>';}
@@ -2232,4 +2232,5 @@ window.__ABF={SES_UNIT_ID:function(){return SES&&SES.unit&&SES.unit.id;},glyphHt
 
 
 </script>
+<script src="stats.js"></script>
 </body></html>
