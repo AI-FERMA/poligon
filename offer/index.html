@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Полигон · предложение для компаний</title>
+<meta name="description" content="Интерактивные тренажёры для самооценки, выбора уровня и повышения квалификации: AI, кибербезопасность, продакт-аналитика, промышленный контроль. Пять форматов сотрудничества, пилот 2–4 недели.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Полигон">
+<meta property="og:title" content="Полигон · предложение для компаний">
+<meta property="og:description" content="Готовые тренажёры для самооценки и обучения. Пять форматов сотрудничества, пилот 2–4 недели.">
+<meta property="og:url" content="https://ai-ferma.github.io/poligon/offer/">
+<meta name="twitter:card" content="summary">
+<style>
+:root{
+  --paper:#070a10; --paper2:#0c1119; --card:rgba(16,23,34,.72); --card2:rgba(24,34,49,.78);
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --ink:#eef1f8; --muted:#98a2b6; --faint:#64708a;
+  --a:#7ea3ff; --b:#ff9a4d; --ok:#4fd48f; --err:#ff7676; --gold:#f0c24a;
+  --a-soft:rgba(126,163,255,.14); --b-soft:rgba(255,154,77,.14); --ok-soft:rgba(79,212,143,.14); --gold-soft:rgba(240,194,74,.14);
+  --r:16px; --shadow:0 10px 34px rgba(0,0,0,.38); --maxw:1080px;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --disp:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:15.5px/1.6 var(--font);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(620px 460px at 10% -8%,rgba(91,140,255,.18),transparent 70%),radial-gradient(560px 480px at 90% -6%,rgba(143,123,255,.14),transparent 70%),radial-gradient(680px 540px at 72% 46%,rgba(244,114,182,.07),transparent 70%),radial-gradient(600px 500px at 6% 82%,rgba(245,166,35,.06),transparent 70%);background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:26px 26px;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.8),rgba(0,0,0,.2) 60%,transparent);mask-image:linear-gradient(180deg,rgba(0,0,0,.8),rgba(0,0,0,.2) 60%,transparent)}
+.wrap{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding:26px 18px 70px}
+h1,h2,h3{font-family:var(--disp);font-weight:600;line-height:1.15;margin:0}
+h1{font-size:clamp(28px,4.4vw,44px);letter-spacing:-.01em}
+h2{font-size:clamp(20px,2.6vw,27px);margin-bottom:6px}
+h3{font-size:17px}
+p{margin:0}
+a{color:var(--a);text-decoration:none}
+a:hover{text-decoration:underline}
+.small{font-size:13.5px}.muted{color:var(--muted)}.faint{color:var(--faint)}
+.mono{font-family:var(--mono)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-size:18px}
+.brand i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;background:linear-gradient(135deg,#5b8cff,#f472b6,#f5a623);color:#fff;font-family:var(--mono);font-weight:800;border-radius:10px;font-size:16px}
+.hero{padding:10px 0 8px}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 11px;margin-bottom:16px;background:var(--card)}
+.hero .dot{width:7px;height:7px;border-radius:99px;background:var(--ok);box-shadow:0 0 0 3px var(--ok-soft)}
+.hero h1{margin:6px 0 12px;max-width:22ch}
+.hero .lead{color:var(--muted);font-size:clamp(15px,1.9vw,18px);max-width:60ch}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 6px}
+.btn{display:inline-flex;align-items:center;gap:7px;background:var(--b);color:#1a1205;font-weight:700;font-size:15px;border:0;border-radius:11px;padding:11px 17px;cursor:pointer;box-shadow:0 3px 0 #a8541a;transition:transform .06s}
+.btn:active{transform:translateY(1px);box-shadow:0 2px 0 #a8541a}
+.btn.ghost{background:var(--card2);color:var(--ink);border:1px solid var(--line2);box-shadow:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0 8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 14px}
+.stat b{display:block;font-family:var(--mono);font-size:22px;line-height:1.1;color:var(--a)}
+.stat span{font-size:12px;color:var(--muted)}
+section{margin:34px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sec-head .kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-family:var(--mono)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.card.acc-a{border-top:3px solid var(--a)}
+.card.acc-b{border-top:3px solid var(--b)}
+.card h3{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.card .tag{font-size:11.5px;font-family:var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+.ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.ul li{position:relative;padding-left:22px;font-size:14px;color:var(--muted)}
+.ul li::before{content:"";position:absolute;left:2px;top:8px;width:7px;height:7px;border-radius:2px;background:var(--a)}
+.card.acc-b .ul li::before{background:var(--b)}
+.ul li b{color:var(--ink);font-weight:600}
+.topics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.topic{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+.topic b{display:block;font-size:14px;margin-bottom:2px}
+.topic span{font-size:12.5px;color:var(--faint)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;counter-reset:st}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;position:relative}
+.step::before{counter-increment:st;content:counter(st,decimal-leading-zero);display:block;font-family:var(--mono);font-size:12px;color:var(--b);margin-bottom:6px}
+.step b{display:block;font-size:14px;margin-bottom:2px}
+.step span{font-size:12.5px;color:var(--muted)}
+.formats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.fmt{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:16px;display:flex;gap:12px}
+.fmt .ico{flex:0 0 auto;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:800;font-size:15px}
+.fmt.f1 .ico{background:var(--a-soft);color:var(--a)}
+.fmt.f2 .ico{background:var(--gold-soft);color:var(--gold)}
+.fmt.f3 .ico{background:var(--b-soft);color:var(--b)}
+.fmt.f4 .ico{background:var(--ok-soft);color:var(--ok)}
+.fmt.f5{grid-column:1/-1;border-color:var(--line2);background:linear-gradient(135deg,rgba(126,163,255,.10),rgba(255,154,77,.08))}
+.fmt.f5 .ico{background:linear-gradient(135deg,var(--a),var(--b));color:#12161f}
+.fmt b{display:block;font-size:15px;margin-bottom:2px}
+.fmt p{font-size:13.5px;color:var(--muted)}
+.why{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.why .w{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+.why .w .m{color:var(--ok);font-weight:800;flex:0 0 auto}
+.why .w div{font-size:14px}
+.why .w span{display:block;font-size:12.5px;color:var(--faint);margin-top:1px}
+.pilot{background:linear-gradient(135deg,rgba(126,163,255,.14),rgba(255,154,77,.10));border:1px solid var(--line2);border-radius:var(--r);padding:22px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.pilot h2{margin-bottom:4px}
+.pilot p{color:var(--muted);font-size:14px;max-width:64ch}
+.foot{margin-top:40px;padding-top:18px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--faint)}
+.foot a{color:var(--muted)}
+.foot .who b{color:var(--ink)}
+.pill{display:inline-block;font-size:11.5px;font-family:var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin:0 4px 4px 0}
+@media(max-width:820px){
+  .stats{grid-template-columns:1fr 1fr}
+  .grid2,.formats,.why{grid-template-columns:1fr}
+  .topics{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+  .topics,.steps{grid-template-columns:1fr}
+  .hero h1{max-width:none}
+}
+/* Печать / PDF: светлая версия */
+@media print{
+  :root{--paper:#fff;--paper2:#f4f6fa;--card:#fff;--card2:#f6f8fc;--line:#e2e7ef;--line2:#cfd6e2;--ink:#111827;--muted:#475569;--faint:#6b7280;--shadow:none}
+  body{background:#fff}
+  body::before,body::after{display:none}
+  .wrap{padding:0 6mm}
+  .btn{display:none}
+  .grid2{grid-template-columns:1fr 1fr}
+  .topics{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:repeat(5,1fr)}
+  .formats{grid-template-columns:1fr 1fr}
+  .why{grid-template-columns:1fr 1fr}
+  .hero{padding:0}
+  .hero h1{font-size:28px;max-width:none;margin:4px 0 8px}
+  .hero .lead{font-size:13.5px;max-width:none}
+  .hero .eyebrow{margin-bottom:10px}
+  .stats{margin:14px 0 0}
+  .stat{padding:8px 12px}
+  .stat b{font-size:18px}
+  .card,.stat,.topic,.step,.fmt,.why .w,.pilot{box-shadow:none}
+  .card{padding:14px 16px}
+  .pilot{background:#f2f5fb}
+  section{margin:16px 0;break-inside:avoid}
+  .sec-head{margin-bottom:10px}
+  .card,.fmt,.step,.topic{break-inside:avoid}
+  a{color:#1d4ed8}
+  @page{size:A4;margin:12mm}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="brand"><i>П</i>Полигон</div>
+    <div style="height:16px"></div>
+    <span class="eyebrow"><span class="dot"></span>Интерактивные тренажёры · самооценка и развитие</span>
+    <h1>Проверяем навыки и учим на реальных задачах</h1>
+    <p class="lead">Готовый контент и платформа для самооценки, выбора своего уровня и повышения квалификации — от AI и кибербезопасности до продакт-аналитики и промышленного контроля. Человек учится в своём темпе, без внешней оценки. Без сборки «с нуля» и тяжёлой интеграции.</p>
+    <div class="cta">
+      <a class="btn" href="https://t.me/Dmitry_S6" target="_blank" rel="noopener">Запросить полный тренажёр в Telegram</a>
+      <a class="btn ghost" href="https://ai-ferma.github.io/poligon/">Открыть демо</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>10</b><span>тренажёров</span></div>
+      <div class="stat"><b>64</b><span>уровня</span></div>
+      <div class="stat"><b>2 300+</b><span>заданий</span></div>
+      <div class="stat"><b>6</b><span>направлений</span></div>
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-head">
+      <div><div class="kicker">Два направления</div><h2>Кому и зачем</h2></div>
+      <span class="small faint">одна платформа — два сценария</span>
+    </div>
+    <div class="grid2">
+      <div class="card acc-a">
+        <h3>Самооценка и свой уровень <span class="tag">адаптивная нагрузка</span></h3>
+        <p class="small muted">Человек сам проверяет, где он сейчас, и выбирает подходящую сложность — без внешней оценки и «экзамена для галочки».</p>
+        <ul class="ul">
+          <li><b>Самооценка</b> — честно увидеть свой уровень и пробелы.</li>
+          <li><b>Адаптивная нагрузка</b> — сложность подстраивается под результат.</li>
+          <li><b>Свой уровень</b> — от новичка до эксперта, без перескоков.</li>
+          <li><b>Личный прогресс</b> — маршрут и динамика под себя.</li>
+        </ul>
+      </div>
+      <div class="card acc-b">
+        <h3>Обучение и повышение квалификации <span class="tag">L&amp;D · EdTech</span></h3>
+        <p class="small muted">Диагностика пробелов, практика и подтверждение результата — вместо пассивных курсов.</p>
+        <ul class="ul">
+          <li><b>Диагностика</b> текущего уровня и пробелов по ролям.</li>
+          <li><b>Персональный маршрут:</b> диагностика → практика → экзамен.</li>
+          <li><b>Сертификация</b> и понятная аналитика прогресса.</li>
+          <li><b>Адаптация контента</b> под отрасль и должности.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <div><div class="kicker">Что внутри</div><h2>Готовый контент по направлениям</h2></div>
+      <span class="small faint">пополняется и адаптируется</span>
+    </div>
+    <div class="topics">
+      <div class="topic"><b>AI и нейросети</b><span>от грамотного пользователя до AI-инженера</span></div>
+      <div class="topic"><b>Кибербезопасность</b><span>AppSec, безопасность LLM, практика атак и защиты</span></div>
+      <div class="topic"><b>Продакт-аналитика</b><span>метрики, A/B-эксперименты, решения по данным</span></div>
+      <div class="topic"><b>Бизнес и экономика</b><span>модели, юнит-экономика, ворота решений</span></div>
+      <div class="topic"><b>Промышленный контроль</b><span>сварка и неразрушающий контроль (НК)</span></div>
+      <div class="topic"><b>Дизайн и мышление</b><span>арт-дирекшн, креатив, медленное чтение</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <div><div class="kicker">Как это работает</div><h2>Пять шагов</h2></div>
+    </div>
+    <div class="steps">
+      <div class="step"><b>Диагностика</b><span>определяем уровень и пробелы</span></div>
+      <div class="step"><b>Маршрут</b><span>собираем персональный путь</span></div>
+      <div class="step"><b>Практика</b><span>реальные задачи и сценарии</span></div>
+      <div class="step"><b>Экзамен</b><span>подтверждаем результат</span></div>
+      <div class="step"><b>Аналитика</b><span>прогресс и срезы по людям</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <div><div class="kicker">Сотрудничество</div><h2>Пять форматов — под вашу задачу</h2></div>
+    </div>
+    <div class="formats">
+      <div class="fmt f1"><div class="ico">1</div><div><b>Разовый проект</b><p>Внедрение под конкретную задачу: диагностика, аттестация, пилот. Фиксированный объём и срок.</p></div></div>
+      <div class="fmt f2"><div class="ico">2</div><div><b>Подписка / лицензия</b><p>Доступ к библиотеке тренажёров и обновлениям — за команду или за места. Предсказуемая стоимость.</p></div></div>
+      <div class="fmt f3"><div class="ico">3</div><div><b>White-label</b><p>Контент и платформа под вашим брендом. Встраиваем в ваш продукт или каталог.</p></div></div>
+      <div class="fmt f4"><div class="ico">4</div><div><b>Полный аутсорс направления</b><p>Берём на себя корпоративное обучение целиком: методология, контент, платформа, поддержка, отчётность.</p></div></div>
+      <div class="fmt f5"><div class="ico">5</div><div><b>Разработка обучающей программы под заказ</b><p>Соберём программу с нуля под вашу отрасль, роли и стандарты: методология, контент, тренажёры, аттестация и учебные материалы. От идеи и диагностики до пилота и запуска.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <div><div class="kicker">Почему мы</div><h2>Что получаете</h2></div>
+    </div>
+    <div class="why">
+      <div class="w"><span class="m">✓</span><div>Готовый контент, а не работа с нуля<span>запуск за дни, а не месяцы</span></div></div>
+      <div class="w"><span class="m">✓</span><div>Практика на реальных сценариях<span>проверяем навык, а не память</span></div></div>
+      <div class="w"><span class="m">✓</span><div>Измеримый результат<span>баллы, срезы, динамика по людям и командам</span></div></div>
+      <div class="w"><span class="m">✓</span><div>Лёгкая интеграция<span>веб-формат, работает без тяжёлого внедрения</span></div></div>
+      <div class="w"><span class="m">✓</span><div>Можно под вашим брендом<span>white-label и кастомизация под отрасль</span></div></div>
+      <div class="w"><span class="m">✓</span><div>Бережёт данные<span>без сбора лишних персональных данных</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="pilot">
+      <div>
+        <h2>Начнём с пилота</h2>
+        <p>Дадим 1–2 тренажёра на 2–4 недели, чтобы вы увидели результат на своих людях или пользователях. По итогам — отчёт и предложение по масштабированию.</p>
+      </div>
+      <a class="btn" href="https://t.me/Dmitry_S6" target="_blank" rel="noopener">Запустить пилот</a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="who">
+      <b>Дмитрий</b><br>
+      <a href="tel:+79968242185">+7 996 824-21-85</a> · <a href="https://t.me/Dmitry_S6" target="_blank" rel="noopener">Telegram @Dmitry_S6</a><br>
+      <a href="https://ai-ferma.github.io/poligon/">ai-ferma.github.io/poligon</a> · <a href="offer.pdf">PDF</a>
+    </div>
+    <div>
+      <span class="pill">демо по запросу</span><span class="pill">пилот 2–4 недели</span><span class="pill">white-label</span><span class="pill">аутсорс направления</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
